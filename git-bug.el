@@ -2,6 +2,8 @@
 
 ;; Copyright (C) 2026  Daniel Nagy
 
+;; SPDX-License-Identifier: AGPL-3.0-or-later
+
 ;; This file is free software: you can redistribute it and/or modify
 ;; it under the terms of the GNU Affero General Public License as
 ;; published by the Free Software Foundation, either version 3 of the
@@ -16,7 +18,7 @@
 ;; License along with this file.  If not, see
 ;; <https://www.gnu.org/licenses/>.
 
-;; Author: Daniel Nagy
+;; Author: Daniel Nagy <danielnagy@posteo.de>
 ;; Version: 0.1.0
 ;; Keywords: tools, vc
 ;; Package-Requires: ((emacs "31.1") (magit "4.0.0"))
@@ -105,6 +107,7 @@ the condition: `git-bug-call-failed' carries :args, :exit and
 carry :program; `git-bug-invalid-argument' carries :value."
   (cddr err))
 
+;; NIX-EMACS-PROGRAM: git-bug-program git-bug git-bug
 (defcustom git-bug-program "git-bug"
   "The git-bug executable used to interact with bugs.
 When this package is built with Nix, this is rewritten to the

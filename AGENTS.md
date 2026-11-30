@@ -14,12 +14,11 @@ License: AGPL-3.0-or-later.
 - `test/git-bug-test.el` — ERT suite. Most tests drive the real `git-bug`
   binary in a throwaway repo; the heading layout test renders fabricated bug
   lists, so column alignment is asserted without a repository.
-- `flake.nix` — everything Nix: an overridable package built with
-  `lib.makeOverridable` (`emacs`, `emacsPackages`, `melpaBuild`,
-  `markdownGrammars`, `version` arguments), `substituteInPlace` patching
-  `git-bug-program` to the `pkgs.git-bug` store path, checks, devShell, treefmt.
-  The dev shell provides Magit and the tree-sitter `markdown`/`markdown-inline`
-  grammars (renamed `parser` files) for `treesit-extra-load-path`.
+- `flake.nix` — the house Emacs flake part (`pkgs.emacsPackages.melpaBuild`)
+  plus this package's options: Magit as a runtime dependency, the Markdown
+  grammars and `git` for the build, `tests.byteCompile`, and the CLI pair in the
+  dev shell.  The `git-bug` store path comes from the
+  `;; NIX-EMACS-PROGRAM:` annotation above `git-bug-program`.
 
 ## Build and test
 
@@ -27,8 +26,9 @@ License: AGPL-3.0-or-later.
 - `nix build` — the melpaBuild package. Runs the ERT suite too.
 - `nix fmt` — treefmt and nixfmt. Never run formatters standalone.
 - Ad-hoc run inside `nix develop`:
-  `emacs -Q --batch -L . -L test --eval '(setq treesit-extra-load-path (list (getenv "MARKDOWN_GRAMMARS")))' -l test/git-bug-test.el -f ert-run-tests-batch-and-exit`.
-  Needs `git` and `git-bug` on `PATH`.
+  `emacs -Q --batch -L . -L test -l test/git-bug-test.el -f ert-run-tests-batch-and-exit`.
+  The shell carries Magit, the grammars (already on
+  `treesit-extra-load-path`) and both CLI binaries.
 
 ## Rules
 
@@ -36,7 +36,8 @@ License: AGPL-3.0-or-later.
 - Keep the full AGPL-3.0-or-later header in every `.el` file.
 - Tests live in `test/`, one `*-test.el` per source unit. The `checkPhase` loads
   them with a `test/*-test.el` glob, so a new test file needs no flake edit. Lint
-  covers `test/*.el`.
+  covers `test/*.el`, and `tests.byteCompile` compiles the suite with warnings as
+  errors before ERT runs it.
 - Use full bug ids for CLI calls. Keep `human_id` for display and copying.
 - Load details through `magit-insert-section-body`. Never run `git-bug bug show`
   for a collapsed section.

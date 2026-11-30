@@ -169,14 +169,13 @@ nix fmt            # format via treefmt
 #+end_src
 
 The ERT suite drives the real =git-bug= binary inside throwaway
-repositories, so =git= and =git-bug= are needed during the build.
-The dev shell provides Emacs with Magit and exports
-=MARKDOWN_GRAMMARS= with the tree-sitter grammars for Markdown
-fontification.  For ad-hoc tests:
+repositories, so =git= is needed during the build.  The package itself
+calls the store path of =git-bug= baked in at build time.
+The dev shell provides Emacs with Magit and the Markdown tree-sitter
+grammars already on =treesit-extra-load-path=.  For ad-hoc tests:
 
 #+begin_src sh
 nix develop
 emacs -Q --batch -L . -L test \
-  --eval '(setq treesit-extra-load-path (list (getenv "MARKDOWN_GRAMMARS")))' \
   -l test/git-bug-test.el -f ert-run-tests-batch-and-exit
 #+end_src
