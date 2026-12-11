@@ -150,7 +150,6 @@ the call.
 | =git-bug-status-section-sort=            | =edit-time= | Sort order                       |
 | =git-bug-status-section-label-order=     | =nil=       | Rules ranking bugs by label      |
 | =git-bug-status-section-group-by-status= | =nil=       | Group the all scope              |
-| =git-bug-status-section-show-empty=      | =t=         | Show an empty Bugs section       |
 | =git-bug-status-section-show-errors=     | =t=         | Show an unavailable Bugs section |
 | =git-bug-status-section-verbose=         | =nil=       | Echo CLI failures                |
 | =git-bug-body-fill=                      | =t=         | Refill bodies to a column        |

@@ -130,11 +130,6 @@ all bugs."
   :type 'boolean
   :group 'git-bug)
 
-(defcustom git-bug-status-section-show-empty t
-  "When non-nil, show the Bugs section in a repository without bugs."
-  :type 'boolean
-  :group 'git-bug)
-
 (defcustom git-bug-status-section-show-errors t
   "When non-nil, show the Bugs section when git-bug fails."
   :type 'boolean
@@ -1565,19 +1560,17 @@ WIDTHS are the shared column widths of the whole bug list."
 
 (defun git-bug--insert-bugs (repo bugs)
   "Insert for REPO the Bugs section for BUGS.
-Handle a nil BUGS list when `git-bug-status-section-show-empty' is
-non-nil."
+Insert nothing for a nil BUGS list, so a repository without bugs adds
+no section to the status buffer."
   (let* ((scope git-bug-status-section-scope)
          (displayed (and bugs (git-bug--displayed-bugs bugs)))
          (shown (git-bug--select displayed scope))
          (widths (git-bug--heading-widths shown)))
-    (when (or bugs git-bug-status-section-show-empty)
+    (when bugs
       (magit-insert-section (git-bug-bugs-section)
         (magit-insert-heading
          (format "Bugs (%d/%d)" (length shown) (length bugs)))
         (cond
-         ((null bugs)
-          (insert (propertize "No bugs.\n" 'font-lock-face 'magit-dimmed)))
          ((and git-bug-status-section-group-by-status (eq scope 'all))
           (dolist (group '(("Open" . open) ("Closed" . closed)))
             (let ((group-bugs (git-bug--select displayed (cdr group))))

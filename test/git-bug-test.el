@@ -83,17 +83,11 @@ DESCRIPTION is the bug body; default to a plain-text one."
     (should (null (git-bug--list repo)))))
 
 (ert-deftest git-bug-tests-empty-initialized-repo ()
-  "An initialized repository shows an explicit empty section."
+  "An initialized repository without bugs adds no section."
   (git-bug-tests--with-repo repo
     (with-temp-buffer
       (git-bug-insert-status-bugs)
-      (let ((text (buffer-string)))
-        (should (string-match-p "Bugs (0/0)" text))
-        (should (string-match-p "No bugs\\." text))))
-    (let ((git-bug-status-section-show-empty nil))
-      (with-temp-buffer
-        (git-bug-insert-status-bugs)
-        (should (string-empty-p (buffer-string)))))))
+      (should (string-empty-p (buffer-string))))))
 
 (ert-deftest git-bug-tests-create-bug ()
   "The package can create a bug through stdin."
